@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RevOps Africa — Revenue Operations Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0f0f0d;
+    --ink-soft: #3a3a36;
+    --ink-muted: #7a7a72;
+    --paper: #f5f2ec;
+    --paper-warm: #ede9e0;
+    --accent: #c84b1a;
+    --accent-light: #f0956a;
+    --accent-dark: #8c2f08;
+    --gold: #b8860b;
+    --green: #1a4d2e;
+    --border: rgba(15,15,13,0.12);
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--paper) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--paper) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+  }
+  .hero-left {
+    padding: 7rem 3rem 5rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 2.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 28px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.9rem 2.2rem;
+    font-family: var(--ff-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--ink);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background: var(--ink);
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right-pattern {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #fff 0, #fff 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 40px 40px;
+  }
+  .hero-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative; z-index: 1;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stat {
+    padding: 2rem 1.5rem;
+    background: var(--ink);
+  }
+  .hero-stat-number {
+    font-family: var(--ff-display);
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .hero-stat-number span { color: var(--accent-light); }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+  .hero-quote {
+    position: relative; z-index: 1;
+    padding: 1.75rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-quote p {
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+  .hero-quote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-style: normal;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 0;
+    background: var(--paper-warm);
+  }
+  .marquee-inner {
+    display: flex; gap: 0;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-inner span {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0 3rem;
+  }
+  .marquee-inner span strong { color: var(--accent); font-weight: 700; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 20px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ABOUT / POSITIONING */
+  .about { background: var(--paper-warm); }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 5fr 4fr; gap: 6rem; align-items: start;
+  }
+  .about-desc {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+  .about-pillars { display: flex; flex-direction: column; gap: 0; }
+  .pillar {
+    display: flex; align-items: flex-start; gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pillar:first-child { border-top: 1px solid var(--border); }
+  .pillar-num {
+    font-family: var(--ff-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 28px;
+    margin-top: 0.15rem;
+  }
+  .pillar-text strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .pillar-text span {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .about-right { }
+  .about-market-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    background: var(--paper);
+    margin-bottom: 1.5rem;
+  }
+  .about-market-card h4 {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .industry-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    background: var(--paper-warm);
+  }
+  .tag.active {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .geo-list { list-style: none; }
+  .geo-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .geo-list li:last-child { border-bottom: none; }
+  .geo-list .status {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+  }
+  .status-active { background: rgba(26,77,46,0.1); color: var(--green); }
+  .status-soon { background: rgba(200,75,26,0.1); color: var(--accent); }
+
+  /* SERVICES */
+  .services { background: var(--paper); max-width: 100%; }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+  .services-header { margin-bottom: 4rem; max-width: 560px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--paper);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .service-card:hover { background: var(--paper-warm); }
+  .service-card.featured { background: var(--ink); }
+  .service-card.featured:hover { background: #1a1a16; }
+  .service-num {
+    font-family: var(--ff-display);
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.04em;
+  }
+  .service-card.featured .service-num { color: rgba(255,255,255,0.08); }
+  .service-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .service-card.featured .service-icon { border-color: rgba(255,255,255,0.15); }
+  .service-icon svg { width: 18px; height: 18px; stroke: var(--ink-soft); }
+  .service-card.featured .service-icon svg { stroke: rgba(255,255,255,0.7); }
+  .service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .service-card.featured h3 { color: white; }
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .service-card.featured p { color: rgba(255,255,255,0.5); }
+  .service-outcome {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .service-card.featured .service-outcome { color: var(--accent-light); }
+  .service-outcome::before { content: '→'; }
+
+  /* PACKAGES */
+  .packages { background: var(--paper-warm); }
+  .packages-inner { max-width: 1200px; margin: 0 auto; }
+  .packages-header { margin-bottom: 4rem; }
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .pkg-card {
+    padding: 2.5rem 1.75rem;
+    border-right: 1px solid var(--border);
+    background: var(--paper);
+    transition: background 0.2s;
+  }
+  .pkg-card:last-child { border-right: none; }
+  .pkg-card:hover { background: white; }
+  .pkg-card.highlight {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .pkg-card.highlight:hover { background: var(--accent-dark); }
+  .pkg-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+  .pkg-card.highlight .pkg-label { color: rgba(255,255,255,0.6); }
+  .pkg-name {
+    font-family: var(--ff-display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .pkg-card.highlight .pkg-name { color: white; }
+  .pkg-price {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .pkg-card.highlight .pkg-price { color: rgba(255,255,255,0.65); border-color: rgba(255,255,255,0.2); }
+  .pkg-price strong {
+    display: block;
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .pkg-card.highlight .pkg-price strong { color: white; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .pkg-features li {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    display: flex; gap: 0.5rem; align-items: flex-start;
+  }
+  .pkg-card.highlight .pkg-features li { color: rgba(255,255,255,0.8); }
+  .pkg-features li::before {
+    content: '✓';
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+  .pkg-card.highlight .pkg-features li::before { color: rgba(255,255,255,0.9); }
+  .pkg-cta {
+    display: block;
+    margin-top: 2rem;
+    text-align: center;
+    padding: 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    transition: background 0.2s, color 0.2s;
+  }
+  .pkg-cta:hover { background: var(--ink); color: white; }
+  .pkg-card.highlight .pkg-cta {
+    border-color: white; color: white; background: transparent;
+  }
+  .pkg-card.highlight .pkg-cta:hover { background: white; color: var(--accent); }
+
+  /* PROCESS */
+  .process { background: var(--ink); }
+  .process-inner { max-width: 1200px; margin: 0 auto; }
+  .process .section-label { color: var(--accent-light); }
+  .process .section-label::before { background: var(--accent-light); }
+  .process .section-title { color: white; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .process-step {
+    padding: 2.5rem 1.75rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .process-step:last-child { border-right: none; }
+  .process-step-num {
+    font-family: var(--ff-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.04em;
+  }
+  .process-step h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .process-step p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+  .process-step-tasks {
+    list-style: none;
+    margin-top: 1rem;
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .process-step-tasks li {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    display: flex; gap: 0.5rem;
+  }
+  .process-step-tasks li::before { content: '—'; color: var(--accent-light); opacity: 0.6; }
+
+  /* ICP */
+  .icp { background: var(--paper); }
+  .icp-inner { max-width: 1200px; margin: 0 auto; }
+  .icp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3.5rem;
+  }
+  .icp-block h3 {
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .persona-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .persona-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .persona-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+  .persona-info strong { display: block; font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+  .persona-info span { font-size: 0.78rem; color: var(--ink-muted); }
+  .icp-why {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+  .icp-why h4 {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1.25rem;
+  }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+  .why-list li {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .why-list li .why-icon {
+    width: 20px; height: 20px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.1rem;
+  }
+  .why-list li .why-icon::after {
+    content: '→'; color: white; font-size: 0.65rem; font-weight: 700;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--accent);
+    padding: 6rem 3rem;
+    text-align: center;
+  }
+  .cta-section .section-label { justify-content: center; color: rgba(255,255,255,0.7); }
+  .cta-section .section-label::before { background: rgba(255,255,255,0.5); }
+  .cta-section h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: white;
+    margin-bottom: 1.25rem;
+    line-height: 1.05;
+  }
+  .cta-section p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: white;
+    color: var(--accent);
+    padding: 0.95rem 2.4rem;
+    font-family: var(--ff-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid white;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-white:hover { background: transparent; color: white; }
+  .btn-outline-white {
+    background: transparent;
+    color: white;
+    padding: 0.95rem 2.4rem;
+    font-family: var(--ff-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 4rem 3rem 2rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+  .footer-brand {
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand span { color: var(--accent-light); }
+  .footer-tagline { font-size: 0.85rem; max-width: 280px; line-height: 1.6; }
+  .footer-nav { display: flex; gap: 4rem; }
+  .footer-nav-col h5 {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 1rem;
+  }
+  .footer-nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-nav-col a {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-nav-col a:hover { color: white; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.32s; }
+  .hero-actions { animation-delay: 0.44s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-inner, .icp-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .process-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-top { flex-direction: column; gap: 2rem; }
+    .footer-nav { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">RevOps<span>.</span>Africa</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#process">How it works</a></li>
+    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Revenue Operations · South Africa</span>
+    <h1>We fix<br><em>broken</em><br>revenue<br>systems.</h1>
+    <p class="hero-desc">Helping African and emerging-market businesses turn CRM systems into revenue engines — through structured processes, automation, and customer lifecycle design.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a free audit</a>
+      <a href="#services" class="btn-ghost">See our services →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-pattern"></div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-number"><span>↑</span>NRR</div>
+        <div class="hero-stat-label">Net Revenue Retention</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">5<span>x</span></div>
+        <div class="hero-stat-label">Pipeline Visibility</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number"><span>↓</span>CAC</div>
+        <div class="hero-stat-label">Customer Acquisition Cost</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">0<span>%</span></div>
+        <div class="hero-stat-label">Manual Data Entry</div>
+      </div>
+    </div>
+    <div class="hero-quote">
+      <p>"Most CRMs in African businesses aren't broken — they're just never actually set up to drive revenue."</p>
+      <cite>RevOps Africa — Core Belief</cite>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>HubSpot Implementation</span>
+    <span><strong>·</strong></span>
+    <span>Salesforce Optimisation</span>
+    <span><strong>·</strong></span>
+    <span>Revenue Operations</span>
+    <span><strong>·</strong></span>
+    <span>Customer Success Systems</span>
+    <span><strong>·</strong></span>
+    <span>Churn Reduction</span>
+    <span><strong>·</strong></span>
+    <span>Pipeline Design</span>
+    <span><strong>·</strong></span>
+    <span>Lifecycle Mapping</span>
+    <span><strong>·</strong></span>
+    <span>Process Automation</span>
+    <span><strong>·</strong></span>
+    <span>RevOps Strategy</span>
+    <span><strong>·</strong></span>
+    <span>HubSpot Implementation</span>
+    <span><strong>·</strong></span>
+    <span>Salesforce Optimisation</span>
+    <span><strong>·</strong></span>
+    <span>Revenue Operations</span>
+    <span><strong>·</strong></span>
+    <span>Customer Success Systems</span>
+    <span><strong>·</strong></span>
+    <span>Churn Reduction</span>
+    <span><strong>·</strong></span>
+    <span>Pipeline Design</span>
+    <span><strong>·</strong></span>
+    <span>Lifecycle Mapping</span>
+    <span><strong>·</strong></span>
+    <span>Process Automation</span>
+    <span><strong>·</strong></span>
+    <span>RevOps Strategy</span>
+    <span><strong>·</strong></span>
+  </div>
+</div>
+
+<!-- ABOUT / POSITIONING -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">About us</div>
+      <h2 class="section-title">Not just a CRM <em>implementer.</em><br>A revenue partner.</h2>
+      <p class="about-desc">We bridge the gap between strategy and execution — bringing emerging-market operational experience, customer success thinking, and real RevOps methodology to businesses across Africa.</p>
+      <p class="about-desc">Our edge is understanding African business realities: the constraints, the opportunities, and exactly where revenue leaks happen at scale.</p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div class="pillar-text">
+            <strong>Cross-border fintech experience</strong>
+            <span>Built and scaled in complex, multi-market environments</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div class="pillar-text">
+            <strong>Customer success mindset</strong>
+            <span>NRR and GRR thinking embedded in everything we build</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div class="pillar-text">
+            <strong>Strategy → execution → ops</strong>
+            <span>We don't stop at recommendations — we build it with you</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">04</div>
+          <div class="pillar-text">
+            <strong>Deep local network</strong>
+            <span>South Africa–rooted, Africa-ready, globally-minded</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-market-card">
+        <h4>Industries we serve</h4>
+        <div class="industry-tags">
+          <span class="tag active">Fintech</span>
+          <span class="tag active">SaaS</span>
+          <span class="tag active">E-commerce</span>
+          <span class="tag active">Agri-tech</span>
+          <span class="tag">Retail</span>
+          <span class="tag">B2B Services</span>
+        </div>
+      </div>
+      <div class="about-market-card">
+        <h4>Target company stage</h4>
+        <div class="industry-tags">
+          <span class="tag active">Scaling SME</span>
+          <span class="tag active">Series A</span>
+          <span class="tag active">Series B</span>
+          <span class="tag">Series C</span>
+        </div>
+      </div>
+      <div class="about-market-card">
+        <h4>Geography</h4>
+        <ul class="geo-list">
+          <li>South Africa <span class="status status-active">Active</span></li>
+          <li>East Africa <span class="status status-soon">Expanding</span></li>
+          <li>West Africa <span class="status status-soon">Expanding</span></li>
+          <li>Southeast Asia <span class="status status-soon">Coming soon</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">Packaged for <em>clarity.</em><br>Built for scale.</h2>
+    </div>
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17h7M17 14v7"/></svg>
+        </div>
+        <h3>CRM Setup &amp; Optimisation</h3>
+        <p>HubSpot, Salesforce, or Zoho — selected, structured, and configured to your revenue motion. Pipeline design, lifecycle mapping, and dashboards that actually get used.</p>
+        <div class="service-outcome">Clear visibility + scalable system</div>
+      </div>
+      <!-- Card 2 -->
+      <div class="service-card featured">
+        <div class="service-num">02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+        </div>
+        <h3>Revenue Operations Design</h3>
+        <p>Align Sales, Marketing, and Customer Success around a single source of truth. Define the metrics that matter — CAC, LTV, NRR — and build reporting that drives decisions.</p>
+        <div class="service-outcome">Predictable revenue engine</div>
+      </div>
+      <!-- Card 3 -->
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Customer Success Systems</h3>
+        <p>Design onboarding flows that stick, build retention playbooks, score churn risk before it's too late, and create expansion strategies that grow NRR from your existing base.</p>
+        <div class="service-outcome">Higher retention + NRR growth</div>
+      </div>
+      <!-- Card 4 -->
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Process Automation</h3>
+        <p>Kill manual ops. We build workflow automation and integrations across payments, support, and CRM — so your team spends time on revenue, not repetition.</p>
+        <div class="service-outcome">Efficiency + cost savings</div>
+      </div>
+      <!-- Card 5 -->
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Training &amp; Enablement</h3>
+        <p>The best system is worthless if the team doesn't use it. We train your people, build sales and CS playbooks, and create management dashboards that drive accountability.</p>
+        <div class="service-outcome">Adoption + long-term sustainability</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="packages-inner">
+    <div class="packages-header">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Simple to buy.<br><em>Built to deliver.</em></h2>
+    </div>
+    <div class="packages-grid">
+      <div class="pkg-card">
+        <div class="pkg-label">Entry point</div>
+        <div class="pkg-name">Starter</div>
+        <div class="pkg-price">
+          <strong>R25k – R60k</strong>
+          Once-off project
+        </div>
+        <ul class="pkg-features">
+          <li>CRM health audit</li>
+          <li>Quick-win fixes</li>
+          <li>Dashboard setup</li>
+          <li>Data quality review</li>
+        </ul>
+        <a href="#contact" class="pkg-cta">Get started</a>
+      </div>
+      <div class="pkg-card highlight">
+        <div class="pkg-label">Most popular</div>
+        <div class="pkg-name">Growth</div>
+        <div class="pkg-price">
+          <strong>R80k – R200k</strong>
+          Once-off project
+        </div>
+        <ul class="pkg-features">
+          <li>Full CRM implementation</li>
+          <li>Pipeline + lifecycle design</li>
+          <li>Basic automation</li>
+          <li>Team onboarding</li>
+          <li>Funnel metrics setup</li>
+        </ul>
+        <a href="#contact" class="pkg-cta">Get started</a>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-label">Transformation</div>
+        <div class="pkg-name">Scale</div>
+        <div class="pkg-price">
+          <strong>R250k – R500k+</strong>
+          Once-off project
+        </div>
+        <ul class="pkg-features">
+          <li>Full RevOps transformation</li>
+          <li>Multi-team alignment</li>
+          <li>Advanced reporting</li>
+          <li>Revenue forecasting</li>
+          <li>Playbooks + enablement</li>
+        </ul>
+        <a href="#contact" class="pkg-cta">Get started</a>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-label">Ongoing</div>
+        <div class="pkg-name">Retainer</div>
+        <div class="pkg-price">
+          <strong>R15k – R60k</strong>
+          Per month
+        </div>
+        <ul class="pkg-features">
+          <li>Ongoing optimisation</li>
+          <li>Monthly reporting &amp; insights</li>
+          <li>Strategic advisory</li>
+          <li>Dedicated support</li>
+        </ul>
+        <a href="#contact" class="pkg-cta">Get started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-label">How we work</div>
+    <h2 class="section-title">Five phases.<br><em>One outcome.</em></h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num">01</div>
+        <h4>Audit</h4>
+        <p>Understand where you are before deciding where to go.</p>
+        <ul class="process-step-tasks">
+          <li>CRM &amp; process review</li>
+          <li>Data quality check</li>
+          <li>Funnel leak analysis</li>
+        </ul>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02</div>
+        <h4>Design</h4>
+        <p>Map the customer journey and define the revenue architecture.</p>
+        <ul class="process-step-tasks">
+          <li>Journey mapping</li>
+          <li>Pipeline + lifecycle stages</li>
+          <li>Metrics framework</li>
+        </ul>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03</div>
+        <h4>Build</h4>
+        <p>Configure, automate, and connect your revenue systems.</p>
+        <ul class="process-step-tasks">
+          <li>CRM setup</li>
+          <li>Automation workflows</li>
+          <li>Reporting dashboards</li>
+        </ul>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">04</div>
+        <h4>Enable</h4>
+        <p>Train your team and document everything for long-term use.</p>
+        <ul class="process-step-tasks">
+          <li>Team training</li>
+          <li>Sales + CS playbooks</li>
+          <li>Documentation</li>
+        </ul>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">05</div>
+        <h4>Optimise</h4>
+        <p>Stay sharp. Revenue systems need continuous improvement.</p>
+        <ul class="process-step-tasks">
+          <li>Monthly reporting</li>
+          <li>Ongoing improvements</li>
+          <li>Strategic check-ins</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH -->
+<section class="icp" id="who">
+  <div class="icp-inner">
+    <div class="section-label">Who we work with</div>
+    <h2 class="section-title">Built for the people<br>who own <em>revenue.</em></h2>
+    <div class="icp-grid">
+      <div>
+        <div class="icp-block">
+          <h3>Buyer personas</h3>
+          <ul class="persona-list">
+            <li class="persona-item">
+              <div class="persona-avatar">HS</div>
+              <div class="persona-info">
+                <strong>Head of Sales</strong>
+                <span>Needs pipeline visibility and a system the team actually uses</span>
+              </div>
+            </li>
+            <li class="persona-item">
+              <div class="persona-avatar">CS</div>
+              <div class="persona-info">
+                <strong>Head of Customer Success</strong>
+                <span>Wants to reduce churn and grow expansion revenue systematically</span>
+              </div>
+            </li>
+            <li class="persona-item">
+              <div class="persona-avatar">CO</div>
+              <div class="persona-info">
+                <strong>COO / Operations Lead</strong>
+                <span>Scaling without breaking — needs clean processes and reporting</span>
+              </div>
+            </li>
+            <li class="persona-item">
+              <div class="persona-avatar">FD</div>
+              <div class="persona-info">
+                <strong>Founder (early-stage)</strong>
+                <span>Building the revenue foundation before hiring the team</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="icp-why">
+          <h4>Why businesses choose us</h4>
+          <ul class="why-list">
+            <li>
+              <div class="why-icon"></div>
+              <span>We understand African business realities — not just theory imported from Silicon Valley playbooks</span>
+            </li>
+            <li>
+              <div class="why-icon"></div>
+              <span>We bridge strategy and execution — you get a revenue system built, not just a slide deck</span>
+            </li>
+            <li>
+              <div class="why-icon"></div>
+              <span>Our background in fintech and emerging markets means we've seen your problems before</span>
+            </li>
+            <li>
+              <div class="why-icon"></div>
+              <span>We focus on outcomes — NRR, GRR, churn reduction — not just CRM adoption rates</span>
+            </li>
+            <li>
+              <div class="why-icon"></div>
+              <span>We're operators first, consultants second — which means we care about what actually ships</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label">Start here</div>
+  <h2>Start with the audit.<br>See what's leaking.</h2>
+  <p>Book a free CRM audit call. We'll review your current setup, identify the biggest revenue leaks, and give you a clear picture of what needs to change.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@revopsafrica.com" class="btn-white">Book a free audit</a>
+    <a href="mailto:hello@revopsafrica.com" class="btn-outline-white">Send us a message</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">RevOps<span>.</span>Africa</div>
+      <p class="footer-tagline">Turning CRM systems into revenue engines for African and emerging-market businesses.</p>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-nav-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">CRM Setup</a></li>
+          <li><a href="#services">RevOps Design</a></li>
+          <li><a href="#services">Customer Success</a></li>
+          <li><a href="#services">Automation</a></li>
+          <li><a href="#services">Enablement</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h5>CRM partners</h5>
+        <ul>
+          <li><a href="#">HubSpot</a></li>
+          <li><a href="#">Salesforce</a></li>
+          <li><a href="#">Zoho CRM</a></li>
+          <li><a href="#">Zapier / Make</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 RevOps Africa. All rights reserved.</span>
+    <span>Cape Town, South Africa</span>
+  </div>
+</footer>
+
+</body>
+</html>
